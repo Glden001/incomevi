@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Golden PDF AI</title>
+<style>
+body { font-family: Arial; background:#0f2027; color:white; text-align:center; }
+.box { background:#1e2a38; padding:20px; margin:20px; border-radius:10px; }
+button { padding:10px; margin-top:10px; background:#00ffd5; border:none; }
+</style>
+</head>
+
+<body>
+
+<h1>📄 Golden PDF AI</h1>
+
+<div class="box">
+  <h3>💳 Payment Required</h3>
+  <p>Send ₦100 to any account below:</p>
+
+  <p><b>OPay:</b> 7063601137</p>
+  <p><b>PalmPay:</b> 9116477986</p>
+
+  <button onclick="confirmPayment()">I Have Paid</button>
+</div>
+
+<div class="box">
+  <input type="file" id="pdfUpload">
+  <button onclick="extractText()">Explain PDF</button>
+</div>
+
+<pre id="result"></pre>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+<script>
+let paid = false;
+
+function confirmPayment() {
+  paid = true;
+
+  fetch("/payment", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ email:"user@test.com", amount:100 })
+  });
+
+  alert("Payment recorded. You can now analyze.");
+}
+
+async function extractText() {
+  if (!paid) return alert("Please pay first");
+
+  const file = document.getElementById('pdfUpload').files[0];
+  const reader = new FileReader();
+
+  reader.onload = async function() {
+    const pdf = await pdfjsLib.getDocument(new Uint8Array(this.result)).promise;
+
+    let text = "";
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      let page = await pdf.getPage(i);
+      let content = await page.getTextContent();
+      content.items.forEach(i => text += i.str + " ");
+    }
+
+    const res = await fetch("/analyze", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ text, user:"guest" })
+    });
+
+    const data = await res.json();
+    document.getElementById("result").innerText =
+      data.choices[0].message.content;
+  };
+
+  reader.readAsArrayBuffer(file);
+}
+</script>
+
+</body>
+</html>
