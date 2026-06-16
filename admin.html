@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin – Golden PDF AI</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #0f2027;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+}
+nav {
+  background: #162535;
+  padding: 12px 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #1e2a38;
+}
+nav a {
+  color: #00ffd5;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95em;
+}
+nav a:hover { background: #1e2a38; }
+nav a[aria-current="page"] {
+  background: #1e2a38;
+  border: 1px solid #00ffd5;
+}
+nav a:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+}
+main {
+  padding: 40px 20px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.box {
+  background: #1e2a38;
+  padding: 32px;
+  border-radius: 10px;
+}
+h1 { margin-top: 0; font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+.form-group {
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #ccc;
+}
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 11px 14px;
+  background: #0f2027;
+  border: 1px solid #334455;
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+}
+input:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+  border-color: #00ffd5;
+}
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #00ffd5;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #0f2027;
+  font-weight: bold;
+  margin-top: 8px;
+  text-align: center;
+}
+.btn:hover { background: #00e0bb; }
+.btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid #00ffd5;
+  color: #00ffd5;
+  width: auto;
+  padding: 8px 20px;
+  display: inline-block;
+}
+.btn-outline:hover { background: #1e2a38; }
+.error-msg {
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  margin-top: 10px;
+  min-height: 20px;
+}
+.success-badge {
+  display: inline-block;
+  background: #00ffd533;
+  color: #00ffd5;
+  border: 1px solid #00ffd5;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+.stat-card {
+  background: #0f2027;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #00ffd5;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.quick-links li {
+  margin-bottom: 10px;
+}
+.quick-links a {
+  color: #00ffd5;
+  text-decoration: none;
+  padding: 6px 0;
+  display: inline-block;
+}
+.quick-links a:hover { text-decoration: underline; }
+.quick-links a:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.loading-msg {
+  text-align: center;
+  padding: 48px 20px;
+  color: #8a9bb0;
+}
+.divider {
+  border: 0;
+  border-top: 1px solid #334455;
+  margin: 24px 0;
+}
+</style>
+</head>
+
+<body>
+
+<a href="#main-content" style="
+  position:absolute; top:-40px; left:0; background:#00ffd5; color:#0f2027;
+  padding:8px 16px; border-radius:0 0 6px 0; font-weight:bold; z-index:1000;
+  text-decoration:none;
+" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="investment-pictures.html">Investment Pictures</a>
+  <a href="about.html">About</a>
+  <a href="admin.html" aria-current="page">Admin</a>
+</nav>
+
+<main id="main-content">
+
+  <!-- Loading state -->
+  <p id="loading-msg" class="loading-msg" aria-live="polite">Checking session…</p>
+
+  <!-- Login form (shown when not authenticated) -->
+  <section id="login-section" hidden aria-labelledby="login-heading">
+    <div class="box">
+      <h1 id="login-heading">Admin Login</h1>
+      <p style="color:#8a9bb0; margin-top:0;">Sign in to access the administration panel.</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-required="true"
+            aria-describedby="login-error"
+            placeholder="admin@example.com"
+          >
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+            aria-required="true"
+            placeholder="••••••••"
+          >
+        </div>
+
+        <p id="login-error" class="error-msg" role="alert" aria-live="assertive"></p>
+
+        <button type="submit" class="btn" id="login-btn">Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin dashboard (shown when authenticated) -->
+  <section id="admin-section" hidden aria-labelledby="admin-heading">
+    <div class="box">
+      <div class="dashboard-header">
+        <div>
+          <span class="success-badge" aria-label="Authenticated">● Authenticated</span>
+          <h1 id="admin-heading" style="margin-bottom:4px;">Admin Dashboard</h1>
+          <p id="admin-user-info" style="color:#8a9bb0; margin:0; font-size:0.9rem;"></p>
+        </div>
+        <button type="button" class="btn btn-outline" id="logout-btn">Logout</button>
+      </div>
+
+      <hr class="divider" aria-hidden="true">
+
+      <h2>Site Overview</h2>
+      <div class="stat-grid" role="list" aria-label="Site statistics">
+        <div class="stat-card" role="listitem">
+          <span class="stat-number" id="stat-pdfs" aria-label="PDFs analyzed">—</span>
+          <p style="margin:0; font-size:0.875rem; color:#8a9bb0;">PDFs Analyzed</p>
+        </div>
+        <div class="stat-card" role="listitem">
+          <span class="stat-number" id="stat-payments" aria-label="Payments received">—</span>
+          <p style="margin:0; font-size:0.875rem; color:#8a9bb0;">Payments</p>
+        </div>
+      </div>
+
+      <hr class="divider" aria-hidden="true">
+
+      <h2>Quick Links</h2>
+      <ul class="quick-links" aria-label="Admin quick links">
+        <li><a href="investment-pictures.html">→ Investment Pictures</a></li>
+        <li><a href="about.html">→ About / Site Info</a></li>
+        <li><a href="index.html">→ View Live Site</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import {
+  login,
+  getUser,
+  logout,
+  handleAuthCallback,
+  AuthError,
+  MissingIdentityError
+} from 'https://esm.sh/@netlify/identity';
+
+const loadingMsg   = document.getElementById('loading-msg');
+const loginSection = document.getElementById('login-section');
+const adminSection = document.getElementById('admin-section');
+const loginForm    = document.getElementById('login-form');
+const loginError   = document.getElementById('login-error');
+const loginBtn     = document.getElementById('login-btn');
+const logoutBtn    = document.getElementById('logout-btn');
+const adminUserInfo = document.getElementById('admin-user-info');
+
+function showLogin() {
+  loadingMsg.hidden = true;
+  loginSection.hidden = false;
+  adminSection.hidden = true;
+  document.getElementById('email').focus();
+}
+
+function showDashboard(user) {
+  loadingMsg.hidden = true;
+  loginSection.hidden = true;
+  adminSection.hidden = false;
+  adminUserInfo.textContent = `Signed in as: ${user.email}`;
+  document.getElementById('admin-heading').focus();
+}
+
+async function init() {
+  try {
+    const callback = await handleAuthCallback();
+    if (callback) {
+      if (callback.type === 'recovery' || callback.type === 'invite') {
+        // These flows are not relevant for admin; fall through to auth check
+      }
+    }
+    const user = await getUser();
+    if (user) {
+      showDashboard(user);
+    } else {
+      showLogin();
+    }
+  } catch (err) {
+    if (err instanceof MissingIdentityError) {
+      loadingMsg.hidden = true;
+      loginSection.hidden = false;
+      loginError.textContent =
+        'Identity service is not available in this environment. Please deploy to Netlify.';
+    } else {
+      showLogin();
+    }
+  }
+}
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  loginError.textContent = '';
+
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email || !password) {
+    loginError.textContent = 'Please enter both email and password.';
+    return;
+  }
+
+  loginBtn.textContent = 'Signing in…';
+  loginBtn.disabled = true;
+
+  try {
+    const user = await login(email, password);
+    showDashboard(user);
+  } catch (err) {
+    if (err instanceof MissingIdentityError) {
+      loginError.textContent =
+        'Identity service unavailable. Run via Netlify or netlify dev.';
+    } else if (err instanceof AuthError) {
+      switch (err.status) {
+        case 401: loginError.textContent = 'Invalid email or password.'; break;
+        case 403: loginError.textContent = 'Access not allowed. Contact the site owner.'; break;
+        case 422: loginError.textContent = 'Please enter a valid email address.'; break;
+        default:  loginError.textContent = err.message || 'Login failed. Please try again.';
+      }
+    } else {
+      loginError.textContent = 'An unexpected error occurred. Please try again.';
+    }
+  } finally {
+    loginBtn.textContent = 'Sign In';
+    loginBtn.disabled = false;
+  }
+});
+
+logoutBtn.addEventListener('click', async () => {
+  try {
+    await logout();
+  } catch (err) {
+    // logout best-effort
+  } finally {
+    showLogin();
+  }
+});
+
+init();
+</script>
+
+</body>
+</html>

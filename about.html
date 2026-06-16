@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – Golden PDF AI</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #0f2027;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+}
+nav {
+  background: #162535;
+  padding: 12px 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #1e2a38;
+}
+nav a {
+  color: #00ffd5;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95em;
+}
+nav a:hover { background: #1e2a38; }
+nav a[aria-current="page"] {
+  background: #1e2a38;
+  border: 1px solid #00ffd5;
+}
+nav a:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+}
+main {
+  padding: 40px 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+h1 { margin-top: 0; font-size: 2rem; }
+h2 {
+  font-size: 1.25rem;
+  color: #00ffd5;
+  border-bottom: 1px solid #1e2a38;
+  padding-bottom: 8px;
+  margin-top: 40px;
+}
+h2:first-of-type { margin-top: 32px; }
+p { line-height: 1.7; color: #d4e6f1; }
+.lead {
+  font-size: 1.1rem;
+  color: #8a9bb0;
+  margin-bottom: 32px;
+}
+.steps-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: steps;
+}
+.steps-list li {
+  counter-increment: steps;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  background: #1e2a38;
+  border-radius: 8px;
+  padding: 16px;
+  align-items: flex-start;
+}
+.steps-list li::before {
+  content: counter(steps);
+  background: #00ffd5;
+  color: #0f2027;
+  font-weight: bold;
+  border-radius: 50%;
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.steps-list li div { flex: 1; }
+.steps-list li strong { display: block; margin-bottom: 4px; color: white; }
+.steps-list li p { margin: 0; font-size: 0.9rem; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.feature-card {
+  background: #1e2a38;
+  border-radius: 8px;
+  padding: 20px;
+}
+.feature-card .icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.feature-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #00ffd5;
+}
+.feature-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #8a9bb0;
+}
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+.pricing-table th,
+.pricing-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #1e2a38;
+}
+.pricing-table th {
+  background: #162535;
+  color: #00ffd5;
+  font-weight: bold;
+}
+.pricing-table tr:last-child td { border-bottom: none; }
+.pricing-table tr:hover td { background: #1e2a38; }
+.cta {
+  background: #1e2a38;
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+.cta h2 {
+  border: none;
+  padding: 0;
+  margin: 0 0 12px;
+  color: white;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #00ffd5;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #0f2027;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 16px;
+}
+.btn:hover { background: #00e0bb; }
+.btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.contact-link {
+  color: #00ffd5;
+}
+.contact-link:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="#main-content" style="
+  position:absolute; top:-40px; left:0; background:#00ffd5; color:#0f2027;
+  padding:8px 16px; border-radius:0 0 6px 0; font-weight:bold; z-index:1000;
+  text-decoration:none;
+" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="investment-pictures.html">Investment Pictures</a>
+  <a href="about.html" aria-current="page">About</a>
+  <a href="admin.html">Admin</a>
+</nav>
+
+<main id="main-content">
+
+  <h1><span aria-hidden="true">ℹ️</span> About Golden PDF AI</h1>
+  <p class="lead">
+    Golden PDF AI is an affordable, pay-per-use service that extracts meaning from investment and
+    financial PDF documents in seconds — no software installation required.
+  </p>
+
+  <!-- What is it -->
+  <section aria-labelledby="what-heading">
+    <h2 id="what-heading">What Is Golden PDF AI?</h2>
+    <p>
+      Golden PDF AI is a web-based document analysis tool designed for investors, analysts, and
+      individuals who regularly work with PDF reports — whether that is annual financial statements,
+      investment prospectuses, insurance policy documents, or business proposals.
+    </p>
+    <p>
+      Simply pay the ₦100 access fee, upload your PDF, and receive a clear, human-readable
+      explanation of the document's key contents within seconds.
+    </p>
+  </section>
+
+  <!-- How it works -->
+  <section aria-labelledby="how-heading">
+    <h2 id="how-heading">How It Works</h2>
+    <ol class="steps-list" aria-label="Step-by-step process">
+      <li>
+        <div>
+          <strong>Pay ₦100</strong>
+          <p>Transfer ₦100 to OPay (7063601137) or PalmPay (9116477986) to unlock one analysis session.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Confirm Payment</strong>
+          <p>Click "I Have Paid" on the home page. Your session is then unlocked for a PDF upload.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Upload Your PDF</strong>
+          <p>Choose any PDF file from your device. Investment reports, contracts, and financial summaries all work well.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Receive AI Explanation</strong>
+          <p>Our system reads every page of your document and returns a plain-English summary of the key points.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Key features -->
+  <section aria-labelledby="features-heading">
+    <h2 id="features-heading">Key Features</h2>
+    <div class="feature-grid" role="list">
+
+      <article class="feature-card" role="listitem">
+        <span class="icon" aria-hidden="true">⚡</span>
+        <h3>Fast Results</h3>
+        <p>Most documents are analyzed in under 60 seconds, regardless of page count.</p>
+      </article>
+
+      <article class="feature-card" role="listitem">
+        <span class="icon" aria-hidden="true">🔒</span>
+        <h3>No Account Needed</h3>
+        <p>No signup or personal data required. Just pay and upload.</p>
+      </article>
+
+      <article class="feature-card" role="listitem">
+        <span class="icon" aria-hidden="true">📊</span>
+        <h3>Investment-Focused</h3>
+        <p>Optimized to extract financial figures, risk disclosures, and investment terms.</p>
+      </article>
+
+      <article class="feature-card" role="listitem">
+        <span class="icon" aria-hidden="true">💰</span>
+        <h3>Affordable</h3>
+        <p>At just ₦100 per analysis, it is accessible to individuals and small businesses alike.</p>
+      </article>
+
+      <article class="feature-card" role="listitem">
+        <span class="icon" aria-hidden="true">🌐</span>
+        <h3>Works in Any Browser</h3>
+        <p>No app download needed. Works on phones, tablets, and desktops.</p>
+      </article>
+
+      <article class="feature-card" role="listitem">
+        <span class="icon" aria-hidden="true">🤖</span>
+        <h3>AI-Powered</h3>
+        <p>Uses large language model technology to understand context, not just keywords.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Supported documents -->
+  <section aria-labelledby="docs-heading">
+    <h2 id="docs-heading">Supported Document Types</h2>
+    <p>Golden PDF AI works with any text-based PDF. The following document types give the best results:</p>
+    <table class="pricing-table" aria-label="Supported document types and examples">
+      <thead>
+        <tr>
+          <th scope="col">Document Type</th>
+          <th scope="col">Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Investment Reports</td>
+          <td>Annual reports, fund factsheets, portfolio summaries</td>
+        </tr>
+        <tr>
+          <td>Financial Statements</td>
+          <td>Balance sheets, income statements, cash flow reports</td>
+        </tr>
+        <tr>
+          <td>Legal &amp; Contracts</td>
+          <td>Shareholder agreements, loan terms, insurance policies</td>
+        </tr>
+        <tr>
+          <td>Business Plans</td>
+          <td>Pitch decks converted to PDF, feasibility studies</td>
+        </tr>
+        <tr>
+          <td>Prospectuses</td>
+          <td>Stock IPO documents, bond offering memoranda</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Pricing -->
+  <section aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading">Pricing</h2>
+    <p>Golden PDF AI uses a simple pay-per-use model — no subscriptions, no hidden fees.</p>
+    <table class="pricing-table" aria-label="Pricing plans">
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Cost</th>
+          <th scope="col">What you get</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Single Analysis</td>
+          <td>₦100</td>
+          <td>One PDF explained, results delivered instantly</td>
+        </tr>
+        <tr>
+          <td>More coming soon</td>
+          <td>—</td>
+          <td>Bundle plans and subscription tiers in development</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Contact -->
+  <section aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact &amp; Support</h2>
+    <p>
+      For questions, payment issues, or feedback, contact us at
+      <a href="mailto:support@goldenpdfai.com" class="contact-link">support@goldenpdfai.com</a>.
+      We aim to respond within 24 hours on business days.
+    </p>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta" role="complementary" aria-label="Call to action">
+    <h2>Ready to Analyze Your PDF?</h2>
+    <p style="color:#8a9bb0; margin-bottom:0;">Takes less than 2 minutes. No registration required.</p>
+    <a href="index.html" class="btn">Get Started — ₦100</a>
+  </div>
+
+</main>
+
+</body>
+</html>
