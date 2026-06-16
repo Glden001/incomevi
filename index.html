@@ -1,34 +1,216 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Golden PDF AI</title>
 <style>
-body { font-family: Arial; background:#0f2027; color:white; text-align:center; }
-.box { background:#1e2a38; padding:20px; margin:20px; border-radius:10px; }
-button { padding:10px; margin-top:10px; background:#00ffd5; border:none; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #0f2027;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+}
+nav {
+  background: #162535;
+  padding: 12px 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #1e2a38;
+}
+nav a {
+  color: #00ffd5;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95em;
+}
+nav a:hover { background: #1e2a38; }
+nav a[aria-current="page"] {
+  background: #1e2a38;
+  border: 1px solid #00ffd5;
+}
+nav a:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+}
+main {
+  padding: 32px 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+.box {
+  background: #1e2a38;
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 10px;
+  text-align: left;
+}
+.box h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #ccc;
+}
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: #0f2027;
+  border: 1px solid #334455;
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+input[type="file"]:focus-visible {
+  outline: 2px solid #00ffd5;
+  outline-offset: 2px;
+}
+.hint {
+  font-size: 0.875rem;
+  color: #8a9bb0;
+  margin-top: 4px;
+}
+button {
+  padding: 10px 22px;
+  margin-top: 12px;
+  background: #00ffd5;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #0f2027;
+  font-weight: bold;
+}
+button:hover { background: #00e0bb; }
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.account-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.account-list li {
+  margin-bottom: 8px;
+}
+.account-list strong { color: #00ffd5; }
+#result-section {
+  margin-top: 24px;
+}
+#result {
+  background: #162535;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 48px;
+  font-size: 0.9rem;
+  color: #d4e6f1;
+}
 </style>
 </head>
 
 <body>
 
-<h1>📄 Golden PDF AI</h1>
+<a href="#main-content" class="skip-link" style="
+  position:absolute; top:-40px; left:0; background:#00ffd5; color:#0f2027;
+  padding:8px 16px; border-radius:0 0 6px 0; font-weight:bold; z-index:1000;
+  text-decoration:none;
+  transition: top 0.1s;
+" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Skip to main content</a>
 
-<div class="box">
-  <h3>💳 Payment Required</h3>
-  <p>Send ₦100 to any account below:</p>
+<nav aria-label="Main navigation">
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="investment-pictures.html">Investment Pictures</a>
+  <a href="about.html">About</a>
+  <a href="admin.html">Admin</a>
+</nav>
 
-  <p><b>OPay:</b> 7063601137</p>
-  <p><b>PalmPay:</b> 9116477986</p>
+<main id="main-content">
+  <h1><span aria-hidden="true">📄</span> Golden PDF AI</h1>
+  <p>Upload any PDF and get an instant AI-powered explanation — after a small ₦100 access fee.</p>
 
-  <button onclick="confirmPayment()">I Have Paid</button>
-</div>
+  <div class="box">
+    <h2><span aria-hidden="true">💳</span> Step 1: Payment</h2>
+    <p>Send ₦100 to any of the accounts below to unlock analysis:</p>
 
-<div class="box">
-  <input type="file" id="pdfUpload">
-  <button onclick="extractText()">Explain PDF</button>
-</div>
+    <ul class="account-list" aria-label="Payment accounts">
+      <li>
+        <strong>OPay:</strong>
+        <span aria-label="OPay account number: 7063601137">7063601137</span>
+      </li>
+      <li>
+        <strong>PalmPay:</strong>
+        <span aria-label="PalmPay account number: 9116477986">9116477986</span>
+      </li>
+    </ul>
 
-<pre id="result"></pre>
+    <button
+      type="button"
+      id="pay-btn"
+      onclick="confirmPayment()"
+      aria-describedby="pay-hint"
+    >
+      I Have Paid
+    </button>
+    <p id="pay-hint" class="hint">Click after you have completed your ₦100 transfer.</p>
+  </div>
+
+  <div class="box">
+    <h2><span aria-hidden="true">📂</span> Step 2: Upload &amp; Analyze</h2>
+    <div class="form-group">
+      <label for="pdfUpload">Select a PDF file</label>
+      <input
+        type="file"
+        id="pdfUpload"
+        name="pdfUpload"
+        accept=".pdf,application/pdf"
+        aria-describedby="upload-hint"
+      >
+      <p id="upload-hint" class="hint">Only PDF files are supported. Maximum recommended size: 10 MB.</p>
+    </div>
+    <button
+      type="button"
+      id="analyze-btn"
+      onclick="extractText()"
+      aria-describedby="analyze-hint"
+    >
+      Explain PDF
+    </button>
+    <p id="analyze-hint" class="hint">Complete payment first, then upload your PDF and click Explain.</p>
+  </div>
+
+  <section id="result-section" aria-label="Analysis result">
+    <pre
+      id="result"
+      role="region"
+      aria-label="PDF analysis result"
+      aria-live="polite"
+      aria-atomic="true"
+    ></pre>
+  </section>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 
@@ -40,39 +222,70 @@ function confirmPayment() {
 
   fetch("/payment", {
     method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({ email:"user@test.com", amount:100 })
-  });
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "user@test.com", amount: 100 })
+  }).catch(() => {});
 
-  alert("Payment recorded. You can now analyze.");
+  document.getElementById("pay-btn").textContent = "Payment Confirmed ✓";
+  document.getElementById("pay-btn").disabled = true;
+  alert("Payment recorded. You can now upload and analyze a PDF.");
 }
 
 async function extractText() {
-  if (!paid) return alert("Please pay first");
+  if (!paid) {
+    alert("Please complete payment first by clicking 'I Have Paid'.");
+    document.getElementById("pay-btn").focus();
+    return;
+  }
 
-  const file = document.getElementById('pdfUpload').files[0];
+  const input = document.getElementById("pdfUpload");
+  if (!input.files || !input.files[0]) {
+    alert("Please select a PDF file first.");
+    input.focus();
+    return;
+  }
+
+  const file = input.files[0];
+  const result = document.getElementById("result");
+  const analyzeBtn = document.getElementById("analyze-btn");
+
+  analyzeBtn.textContent = "Analyzing…";
+  analyzeBtn.disabled = true;
+  result.textContent = "Reading your PDF, please wait…";
+
   const reader = new FileReader();
 
-  reader.onload = async function() {
-    const pdf = await pdfjsLib.getDocument(new Uint8Array(this.result)).promise;
+  reader.onload = async function () {
+    try {
+      const pdf = await pdfjsLib.getDocument(new Uint8Array(this.result)).promise;
+      let text = "";
 
-    let text = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        content.items.forEach(item => (text += item.str + " "));
+      }
 
-    for (let i = 1; i <= pdf.numPages; i++) {
-      let page = await pdf.getPage(i);
-      let content = await page.getTextContent();
-      content.items.forEach(i => text += i.str + " ");
+      const res = await fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, user: "guest" })
+      });
+
+      const data = await res.json();
+      result.textContent = data.choices[0].message.content;
+    } catch (err) {
+      result.textContent = "Error analyzing PDF. Please try again.";
+    } finally {
+      analyzeBtn.textContent = "Explain PDF";
+      analyzeBtn.disabled = false;
     }
+  };
 
-    const res = await fetch("/analyze", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({ text, user:"guest" })
-    });
-
-    const data = await res.json();
-    document.getElementById("result").innerText =
-      data.choices[0].message.content;
+  reader.onerror = function () {
+    result.textContent = "Could not read the file. Please try another PDF.";
+    analyzeBtn.textContent = "Explain PDF";
+    analyzeBtn.disabled = false;
   };
 
   reader.readAsArrayBuffer(file);
